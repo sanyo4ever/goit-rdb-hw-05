@@ -1,0 +1,14 @@
+{
+  "name": "goit-rdb-hw-05",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup-db": "python3 scripts/setup_sqlite_db.py",
+    "build-report": "python3 scripts/generate_report.py",
+    "screenshots": "node scripts/capture_screenshots.mjs",
+    "screenshots:adminer": "node scripts/capture_adminer_screenshots.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.59.1"
+  }
+}

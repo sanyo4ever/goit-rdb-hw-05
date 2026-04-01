@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>goit-rdb-hw-05 report</title>
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --panel: #fffdf8;
+      --text: #1b2330;
+      --muted: #5b6475;
+      --line: #dfd4c5;
+      --accent: #0f766e;
+      --accent-soft: #d8f3ee;
+      --mono: "SFMono-Regular", "Menlo", "Consolas", monospace;
+      --sans: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--sans);
+      background:
+        radial-gradient(circle at top right, #e0f7f4 0, transparent 28%),
+        linear-gradient(180deg, #fcf9f3 0%, var(--bg) 100%);
+    }
+    main {
+      width: min(1320px, calc(100vw - 48px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 42px;
+    }
+    p.lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 36px rgba(41, 46, 60, 0.08);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 28px;
+      color: var(--accent);
+    }
+    h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+    .meta {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #0b5d57;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px;
+      background: #221f20;
+      color: #f6efe5;
+      border-radius: 16px;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid #e9e2d6;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f4efe6;
+    }
+    .metrics {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 18px;
+    }
+    .metric {
+      background: #f7faf9;
+      border: 1px solid #d7ece8;
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .metric-label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .metric-value {
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .note {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      background: #eefaf8;
+      color: #11413d;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>goit-rdb-hw-05</h1>
+    <p class="lead">Звіт по вкладених запитах і повторному використанню коду на новій локальній БД, створеній у межах цього репозиторію.</p>
+
+    <section id="p1">
+      <div class="meta">Пункт 1</div>
+      <h2>Вкладений запит у SELECT</h2>
+      <div class="metrics"><div class="metric"><div class="metric-label">Усього рядків у результаті</div><div class="metric-value">518</div></div></div>
+      <pre><code>SELECT
+    od.*,
+    (
+        SELECT o.customer_id
+        FROM orders AS o
+        WHERE o.id = od.order_id
+    ) AS customer_id
+FROM order_details AS od</code></pre>
+      <h3>Перші 10 рядків</h3>
+      <table><thead><tr><th>id</th><th>order_id</th><th>product_id</th><th>quantity</th><th>customer_id</th></tr></thead><tbody><tr><td>1</td><td>10248</td><td>11</td><td>12</td><td>90</td></tr><tr><td>2</td><td>10248</td><td>42</td><td>10</td><td>90</td></tr><tr><td>3</td><td>10248</td><td>72</td><td>5</td><td>90</td></tr><tr><td>4</td><td>10249</td><td>14</td><td>9</td><td>81</td></tr><tr><td>5</td><td>10249</td><td>51</td><td>40</td><td>81</td></tr><tr><td>6</td><td>10250</td><td>41</td><td>10</td><td>34</td></tr><tr><td>7</td><td>10250</td><td>51</td><td>35</td><td>34</td></tr><tr><td>8</td><td>10250</td><td>65</td><td>15</td><td>34</td></tr><tr><td>9</td><td>10251</td><td>22</td><td>6</td><td>84</td></tr><tr><td>10</td><td>10251</td><td>57</td><td>15</td><td>84</td></tr></tbody></table>
+    </section>
+
+    <section id="p2">
+      <div class="meta">Пункт 2</div>
+      <h2>Вкладений запит у WHERE</h2>
+      <div class="metrics"><div class="metric"><div class="metric-label">Рядків з shipper_id = 3</div><div class="metric-value">181</div></div></div>
+      <pre><code>SELECT *
+FROM order_details AS od
+WHERE od.order_id IN (
+    SELECT o.id
+    FROM orders AS o
+    WHERE o.shipper_id = 3
+)</code></pre>
+      <h3>Перші 10 рядків</h3>
+      <table><thead><tr><th>id</th><th>order_id</th><th>product_id</th><th>quantity</th></tr></thead><tbody><tr><td>1</td><td>10248</td><td>11</td><td>12</td></tr><tr><td>2</td><td>10248</td><td>42</td><td>10</td></tr><tr><td>3</td><td>10248</td><td>72</td><td>5</td></tr><tr><td>21</td><td>10255</td><td>2</td><td>20</td></tr><tr><td>22</td><td>10255</td><td>16</td><td>35</td></tr><tr><td>23</td><td>10255</td><td>36</td><td>25</td></tr><tr><td>24</td><td>10255</td><td>59</td><td>30</td></tr><tr><td>27</td><td>10257</td><td>27</td><td>25</td></tr><tr><td>28</td><td>10257</td><td>39</td><td>6</td></tr><tr><td>29</td><td>10257</td><td>77</td><td>15</td></tr></tbody></table>
+    </section>
+
+    <section id="p3">
+      <div class="meta">Пункт 3</div>
+      <h2>Вкладений запит у FROM</h2>
+      <div class="metrics"><div class="metric"><div class="metric-label">Кількість груп order_id</div><div class="metric-value">175</div></div></div>
+      <pre><code>SELECT
+    filtered.order_id,
+    AVG(filtered.quantity) AS average_quantity
+FROM (
+    SELECT order_id, quantity
+    FROM order_details
+    WHERE quantity &gt; 10
+) AS filtered
+GROUP BY filtered.order_id
+ORDER BY filtered.order_id</code></pre>
+      <h3>Перші 15 рядків</h3>
+      <table><thead><tr><th>order_id</th><th>average_quantity</th></tr></thead><tbody><tr><td>10248</td><td>12.0</td></tr><tr><td>10249</td><td>40.0</td></tr><tr><td>10250</td><td>25.0</td></tr><tr><td>10251</td><td>17.5</td></tr><tr><td>10252</td><td>35.0</td></tr><tr><td>10253</td><td>34.0</td></tr><tr><td>10254</td><td>19.0</td></tr><tr><td>10255</td><td>27.5</td></tr><tr><td>10256</td><td>13.5</td></tr><tr><td>10257</td><td>20.0</td></tr><tr><td>10258</td><td>57.5</td></tr><tr><td>10260</td><td>25.5</td></tr><tr><td>10261</td><td>20.0</td></tr><tr><td>10262</td><td>13.5</td></tr><tr><td>10263</td><td>46.0</td></tr></tbody></table>
+    </section>
+
+    <section id="p4">
+      <div class="meta">Пункт 4</div>
+      <h2>Те саме через WITH</h2>
+      <div class="metrics"><div class="metric"><div class="metric-label">Кількість груп order_id</div><div class="metric-value">175</div></div></div>
+      <pre><code>WITH temp AS (
+    SELECT order_id, quantity
+    FROM order_details
+    WHERE quantity &gt; 10
+)
+SELECT
+    temp.order_id,
+    AVG(temp.quantity) AS average_quantity
+FROM temp
+GROUP BY temp.order_id
+ORDER BY temp.order_id</code></pre>
+      <h3>Перші 15 рядків</h3>
+      <table><thead><tr><th>order_id</th><th>average_quantity</th></tr></thead><tbody><tr><td>10248</td><td>12.0</td></tr><tr><td>10249</td><td>40.0</td></tr><tr><td>10250</td><td>25.0</td></tr><tr><td>10251</td><td>17.5</td></tr><tr><td>10252</td><td>35.0</td></tr><tr><td>10253</td><td>34.0</td></tr><tr><td>10254</td><td>19.0</td></tr><tr><td>10255</td><td>27.5</td></tr><tr><td>10256</td><td>13.5</td></tr><tr><td>10257</td><td>20.0</td></tr><tr><td>10258</td><td>57.5</td></tr><tr><td>10260</td><td>25.5</td></tr><tr><td>10261</td><td>20.0</td></tr><tr><td>10262</td><td>13.5</td></tr><tr><td>10263</td><td>46.0</td></tr></tbody></table>
+    </section>
+
+    <section id="p5">
+      <div class="meta">Пункт 5</div>
+      <h2>Функція з двома параметрами</h2>
+      <h3>MySQL DDL функції</h3>
+      <pre><code>DROP FUNCTION IF EXISTS divide_numbers;
+
+CREATE FUNCTION divide_numbers(a FLOAT, b FLOAT)
+RETURNS FLOAT
+DETERMINISTIC
+RETURN a / b;</code></pre>
+      <h3>Застосування функції до quantity</h3>
+      <pre><code>SELECT
+    id,
+    order_id,
+    quantity,
+    divide_numbers(quantity, 2.0) AS divided_quantity
+FROM order_details
+ORDER BY id</code></pre>
+      <h3>Перші 10 рядків результату</h3>
+      <table><thead><tr><th>id</th><th>order_id</th><th>quantity</th><th>divided_quantity</th></tr></thead><tbody><tr><td>1</td><td>10248</td><td>12</td><td>6.0</td></tr><tr><td>2</td><td>10248</td><td>10</td><td>5.0</td></tr><tr><td>3</td><td>10248</td><td>5</td><td>2.5</td></tr><tr><td>4</td><td>10249</td><td>9</td><td>4.5</td></tr><tr><td>5</td><td>10249</td><td>40</td><td>20.0</td></tr><tr><td>6</td><td>10250</td><td>10</td><td>5.0</td></tr><tr><td>7</td><td>10250</td><td>35</td><td>17.5</td></tr><tr><td>8</td><td>10250</td><td>15</td><td>7.5</td></tr><tr><td>9</td><td>10251</td><td>6</td><td>3.0</td></tr><tr><td>10</td><td>10251</td><td>15</td><td>7.5</td></tr></tbody></table>
+      <p class="note">У локальному runtime для звіту зареєстровано еквівалентну функцію <code>divide_numbers</code>, а SQL-код для MySQL наведений вище в тому вигляді, як його слід здати.</p>
+    </section>
+
+    <section id="sql_file">
+      <div class="meta">SQL Файл</div>
+      <h2>Повний текст запитів</h2>
+      <pre><code>-- goit-rdb-hw-05
+-- Домашнє завдання до теми 5: вкладені запити та повторне використання коду
+
+-- 1. Вкладений запит в операторі SELECT:
+-- показати таблицю order_details та customer_id з orders для кожного запису
+SELECT
+    od.*,
+    (
+        SELECT o.customer_id
+        FROM orders AS o
+        WHERE o.id = od.order_id
+    ) AS customer_id
+FROM order_details AS od;
+
+-- 2. Вкладений запит в операторі WHERE:
+-- показати записи з order_details, де для відповідного order shipper_id = 3
+SELECT *
+FROM order_details AS od
+WHERE od.order_id IN (
+    SELECT o.id
+    FROM orders AS o
+    WHERE o.shipper_id = 3
+);
+
+-- 3. Вкладений запит в операторі FROM:
+-- обрати рядки quantity &gt; 10 та знайти середнє quantity, групуючи за order_id
+SELECT
+    filtered.order_id,
+    AVG(filtered.quantity) AS average_quantity
+FROM (
+    SELECT order_id, quantity
+    FROM order_details
+    WHERE quantity &gt; 10
+) AS filtered
+GROUP BY filtered.order_id;
+
+-- 4. Те саме завдання через WITH
+WITH temp AS (
+    SELECT order_id, quantity
+    FROM order_details
+    WHERE quantity &gt; 10
+)
+SELECT
+    temp.order_id,
+    AVG(temp.quantity) AS average_quantity
+FROM temp
+GROUP BY temp.order_id;
+
+-- 5. Функція з двома параметрами типу FLOAT, яка ділить перший параметр на другий
+DROP FUNCTION IF EXISTS divide_numbers;
+
+CREATE FUNCTION divide_numbers(a FLOAT, b FLOAT)
+RETURNS FLOAT
+DETERMINISTIC
+RETURN a / b;
+
+SELECT
+    id,
+    order_id,
+    quantity,
+    divide_numbers(quantity, 2.0) AS divided_quantity
+FROM order_details;</code></pre>
+    </section>
+  </main>
+</body>
+</html>
